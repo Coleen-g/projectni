@@ -9,6 +9,7 @@ import {
   Image,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { MaterialIcons } from '@expo/vector-icons';
 import { useSQLiteContext } from 'expo-sqlite';
 
 export default function ChatListScreen({ route, navigation }) {
@@ -55,12 +56,13 @@ export default function ChatListScreen({ route, navigation }) {
         <Text style={styles.userName}>{item.firstName} {item.lastName}</Text>
         <Text style={styles.userEmail}>{item.email}</Text>
       </View>
+      <MaterialIcons name="chevron-right" size={24} color="#4facfe" />
     </TouchableOpacity>
   );
 
   return (
     <LinearGradient
-      colors={['#E0C3FC', '#FFB6E1', '#FEC4D9']}
+      colors={['#1e3c72', '#2a5298']}
       style={styles.container}
     >
       <FlatList
@@ -132,3 +134,4 @@ const styles = StyleSheet.create({
     color: '#666',
   },
 });
+      <MaterialIcons name="chevron-right" size={24} color="#4facfe" />

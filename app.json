@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "Cano_N",
-    "slug": "Cano_N",
+    "name": "Gonzales_CK",
+    "slug": "Gonzales_CK",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/myicon.png",
+    "icon": "./assets/pfp.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/myicon.png",
+      "image": "./assets/pfp.png",
       "resizeMode": "contain",
       "backgroundColor": "#FFB6E1"
     },
@@ -18,8 +18,8 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/myicon.png",
-        "backgroundColor": "#FFB6E1"
+        "foregroundImage": "./assets/pfp.png",                                                                                                                                                                                    
+        "backgroundColor": "#1e3c72"
       },
       "permissions": [
         "android.permission.READ_EXTERNAL_STORAGE",
@@ -32,7 +32,7 @@
       "package": "com.naomicano.CanoChatApp"
     },
     "web": {
-      "favicon": "./assets/myicon.png"
+      "favicon": "./assets/pfp.png"
     },
     "plugins": [
       "expo-sqlite",
@@ -43,11 +43,11 @@
         }
       ]
     ],
+    "owner": "kolsy",
     "extra": {
       "eas": {
-        "projectId": "9f538512-64d5-4a2c-b9c2-038041a41341"
+        "projectId": "8dc27b21-3420-4021-b0b8-2989a959c39f"
       }
-    },
-    "owner": "nayuminam"
+    }
   }
 }

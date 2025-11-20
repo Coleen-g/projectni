@@ -2,27 +2,28 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Dimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { MaterialIcons } from '@expo/vector-icons'; // Using Expo vector icons
 
 const { width, height } = Dimensions.get('window');
 
 export default function WelcomeScreen({ navigation }) {
   return (
     <LinearGradient
-      colors={['#E0C3FC', '#FFB6E1', '#FEC4D9']}
+      colors={['#1e3c72', '#2a5298']} // Updated darker gradient
       style={styles.container}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
     >
       <View style={styles.content}>
-        {/* Welcome Message */}
-        <View style={styles.messageContainer}>
-          <Text style={styles.welcomeTitle}>Welcome to Momento ✨</Text>
-          <Text style={styles.welcomeTagline}>Where moments become memories.</Text>
+        {/* Logo / Icon */}
+        <View style={styles.logoContainer}>
+          <MaterialIcons name="message" size={80} color="#fff" />
         </View>
 
-        {/* Illustration Placeholder - You can add an image here */}
-        <View style={styles.illustrationContainer}>
-          <Text style={styles.illustrationEmoji}>🌸</Text>
+        {/* Welcome Message */}
+        <View style={styles.messageContainer}>
+          <Text style={styles.welcomeTitle}>Welcome to MessKeta</Text>
+         
         </View>
 
         {/* Buttons */}
@@ -34,7 +35,6 @@ export default function WelcomeScreen({ navigation }) {
             <Text style={styles.primaryButtonText}>Log In</Text>
           </TouchableOpacity>
 
-          <Text style={styles.signupPrompt}>No account? Create one below!</Text>
 
           <TouchableOpacity
             style={styles.secondaryButton}
@@ -44,10 +44,11 @@ export default function WelcomeScreen({ navigation }) {
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={styles.aboutLink}
+            style={[styles.secondaryButton, styles.aboutButton]}
             onPress={() => navigation.navigate('About')}
           >
-            <Text style={styles.aboutLinkText}>ℹ️ About the Creator</Text>
+            <MaterialIcons name="info-outline" size={20} color="#fff" style={{ marginRight: 10 }} />
+            <Text style={[styles.secondaryButtonText, { color: '#fff' }]}>About the Creator</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -66,42 +67,34 @@ const styles = StyleSheet.create({
     paddingHorizontal: 30,
     paddingVertical: 60,
   },
-  messageContainer: {
-    alignItems: 'center',
+  logoContainer: {
     marginTop: 40,
-  },
-  welcomeTitle: {
-    fontSize: 42,
-    fontWeight: 'bold',
-    color: '#000',
     marginBottom: 20,
-  },
-  welcomeSubtitle: {
-    fontSize: 18,
-    color: '#333',
-    marginBottom: 10,
-  },
-  welcomeText: {
-    fontSize: 15,
-    color: '#444',
-    textAlign: 'center',
-    lineHeight: 22,
-  },
-  illustrationContainer: {
-    width: 200,
-    height: 200,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  illustrationEmoji: {
-    fontSize: 120,
+  messageContainer: {
+    alignItems: 'center',
+    marginBottom: 40,
+  },
+  welcomeTitle: {
+    fontSize: 36,
+    fontWeight: 'bold',
+    color: '#fff',
+    textAlign: 'center',
+    marginBottom: 10,
+  },
+  welcomeTagline: {
+    fontSize: 18, // Slightly bigger for readability
+    color: '#d0e7ff', // Light text for better contrast
+    textAlign: 'center',
   },
   buttonContainer: {
     width: '100%',
     gap: 15,
   },
   signupPrompt: {
-    fontSize: 14,
+    fontSize: 16, // Slightly bigger
     color: '#fff',
     textAlign: 'center',
     marginVertical: 5,
@@ -112,16 +105,17 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     borderRadius: 30,
     alignItems: 'center',
+    width: '100%',
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 8,
-    elevation: 5,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.2,
+    shadowRadius: 10,
+    elevation: 6,
   },
   primaryButtonText: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#000',
+    color: '#1e3c72', // Match gradient for professional look
   },
   secondaryButton: {
     backgroundColor: 'transparent',
@@ -130,6 +124,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderWidth: 2,
     borderColor: '#fff',
+    width: '100%',
   },
   secondaryButtonText: {
     fontSize: 18,
@@ -140,9 +135,24 @@ const styles = StyleSheet.create({
     marginTop: 15,
     alignItems: 'center',
   },
+  aboutLinkContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
   aboutLinkText: {
-    fontSize: 14,
+    fontSize: 16, // Slightly bigger
     color: '#fff',
     fontWeight: '600',
+  },
+  aboutButton: {
+    paddingVertical: 8,
+    paddingHorizontal: 14,
+    borderRadius: 24,
+    borderWidth: 1,
+    borderColor: '#fff',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexDirection: 'row',
+    alignSelf: 'center',
   },
 });

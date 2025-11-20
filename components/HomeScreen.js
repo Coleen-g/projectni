@@ -18,6 +18,7 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import * as ImagePicker from 'expo-image-picker';
 import { useSQLiteContext } from 'expo-sqlite';
+import { MaterialIcons } from '@expo/vector-icons';
 
 export default function HomeScreen({ route, navigation }) {
   const db = useSQLiteContext();
@@ -105,7 +106,7 @@ export default function HomeScreen({ route, navigation }) {
       await loadComments(selectedPost.id);
       await loadPosts();
       
-      Alert.alert('Success! 💬', 'Comment added!');
+      Alert.alert('Success!', 'Comment added!');
     } catch (err) {
       console.error('Error adding comment:', err);
       Alert.alert('Error', 'Failed to add comment');
@@ -140,7 +141,7 @@ export default function HomeScreen({ route, navigation }) {
         'INSERT INTO posts (userId, imageUri, caption) VALUES (?, ?, ?)',
         [userId, selectedImage, caption.trim()]
       );
-      Alert.alert('Success! 🎉', 'Your post has been shared!');
+      Alert.alert('Success!', 'Your post has been shared!');
       setShowPostModal(false);
       setSelectedImage(null);
       setCaption('');
@@ -199,7 +200,11 @@ export default function HomeScreen({ route, navigation }) {
           style={styles.actionButton}
           onPress={() => toggleLike(item.id, item.userLiked)}
         >
-          <Text style={styles.actionIcon}>{item.userLiked ? '❤️' : '🤍'}</Text>
+          <MaterialIcons
+            name={item.userLiked ? 'favorite' : 'favorite-border'}
+            size={20}
+            color={item.userLiked ? '#ff6b81' : '#666'}
+          />
           <Text style={styles.actionText}>{item.likeCount}</Text>
         </TouchableOpacity>
 
@@ -207,7 +212,7 @@ export default function HomeScreen({ route, navigation }) {
           style={styles.actionButton}
           onPress={() => openCommentModal(item)}
         >
-          <Text style={styles.actionIcon}>💬</Text>
+          <MaterialIcons name="chat-bubble-outline" size={20} color="#666" />
           <Text style={styles.actionText}>{item.commentCount}</Text>
         </TouchableOpacity>
       </View>
@@ -233,13 +238,16 @@ export default function HomeScreen({ route, navigation }) {
   );
 
   return (
-    <LinearGradient
-      colors={['#E0C3FC', '#FFB6E1', '#FEC4D9']}
-      style={styles.container}
-    >
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>Momento ✨</Text>
-        <Text style={styles.headerSubtitle}>Hi, {userName}! 🌸</Text>
+    <LinearGradient colors={['#1e3c72', '#2a5298']} style={styles.container}>
+      {/* Header (white card to match Login screen) */}
+      <View style={styles.headerCard}>
+        <View style={styles.headerRow}>
+          <MaterialIcons name="message" size={44} color="#4facfe" />
+          <View style={{ marginLeft: 12 }}>
+            <Text style={styles.headerTitle}>MessKeta</Text>
+            <Text style={styles.headerSubtitle}>Hi, {userName}! </Text>
+          </View>
+        </View>
       </View>
 
       <FlatList
@@ -263,7 +271,7 @@ export default function HomeScreen({ route, navigation }) {
 
       <TouchableOpacity style={styles.createButton} onPress={createPost}>
         <LinearGradient
-          colors={['#FFB6E1', '#C49FF0']}
+          colors={['#1e3c72', '#2a5298']}
           style={styles.createButtonGradient}
         >
           <Text style={styles.createButtonText}>+</Text>
@@ -311,7 +319,7 @@ export default function HomeScreen({ route, navigation }) {
               
               <TouchableOpacity onPress={handlePost}>
                 <LinearGradient
-                  colors={['#FFB6E1', '#C49FF0']}
+                  colors={['#1e3c72', '#2a5298']}
                   style={styles.postButton}
                 >
                   <Text style={styles.postButtonText}>Post</Text>
@@ -329,7 +337,7 @@ export default function HomeScreen({ route, navigation }) {
       >
         <View style={{ flex: 1 }}>
           <LinearGradient
-            colors={['#E0C3FC', '#FFB6E1', '#FEC4D9']}
+            colors={['#1e3c72', '#2a5298']}
             style={{ flex: 1 }}
           >
             <View style={styles.commentHeader}>
@@ -412,7 +420,7 @@ export default function HomeScreen({ route, navigation }) {
                   disabled={newComment.trim() === ''}
                 >
                   <LinearGradient
-                    colors={newComment.trim() ? ['#FFB6E1', '#C49FF0'] : ['#ccc', '#ccc']}
+                    colors={newComment.trim() ? ['#1e3c72', '#2a5298'] : ['#ccc', '#ccc']}
                     style={styles.sendCommentButton}
                   >
                     <Text style={styles.sendCommentText}>Send</Text>
@@ -425,8 +433,8 @@ export default function HomeScreen({ route, navigation }) {
       </Modal>
 
       <View style={styles.bottomNav}>
-        <TouchableOpacity style={styles.navItem}>
-          <Text style={styles.navIcon}>🏡</Text>
+        <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Home', { userId })}>
+          <MaterialIcons name="home-filled" size={26} color="#4facfe" />
           <Text style={styles.navLabel}>Home</Text>
         </TouchableOpacity>
 
@@ -434,7 +442,7 @@ export default function HomeScreen({ route, navigation }) {
           style={styles.navItem}
           onPress={() => navigation.navigate('ChatList', { userId })}
         >
-          <Text style={styles.navIcon}>💌</Text>
+          <MaterialIcons name="message" size={26} color="#666" />
           <Text style={styles.navLabel}>Messages</Text>
         </TouchableOpacity>
 
@@ -442,7 +450,7 @@ export default function HomeScreen({ route, navigation }) {
           style={styles.navItem}
           onPress={() => navigation.navigate('Profile', { userId })}
         >
-          <Text style={styles.navIcon}>✨</Text>
+          <MaterialIcons name="person" size={26} color="#666" />
           <Text style={styles.navLabel}>Profile</Text>
         </TouchableOpacity>
       </View>
@@ -458,6 +466,22 @@ const styles = StyleSheet.create({
     padding: 15,
     paddingTop: 50,
     backgroundColor: 'rgba(255, 255, 255, 0.2)',
+  },
+  headerCard: {
+    margin: 15,
+    marginTop: 40,
+    backgroundColor: '#fff',
+    borderRadius: 25,
+    padding: 18,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    elevation: 10,
+  },
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   headerTitle: {
     fontSize: 24,
@@ -830,3 +854,10 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
 });
+
+
+
+
+
+
+

@@ -12,6 +12,7 @@ import {
   Image,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { MaterialIcons } from '@expo/vector-icons';
 import { useSQLiteContext } from 'expo-sqlite';
 
 export default function ChatScreen({ route }) {
@@ -142,7 +143,7 @@ export default function ChatScreen({ route }) {
       keyboardVerticalOffset={90}
     >
       <LinearGradient
-        colors={['#E0C3FC', '#FFB6E1', '#FEC4D9']}
+        colors={['#1e3c72', '#2a5298']}
         style={styles.container}
       >
         <FlatList
@@ -167,10 +168,10 @@ export default function ChatScreen({ route }) {
             disabled={message.trim() === ''}
           >
             <LinearGradient
-              colors={message.trim() ? ['#FFB6E1', '#C49FF0'] : ['#ccc', '#ccc']}
+              colors={message.trim() ? ['#4facfe', '#00f2fe'] : ['#ccc', '#ccc']}
               style={styles.sendButton}
             >
-              <Text style={styles.sendButtonText}>Send</Text>
+              <MaterialIcons name="send" size={20} color="#fff" />
             </LinearGradient>
           </TouchableOpacity>
         </View>
@@ -229,7 +230,7 @@ const styles = StyleSheet.create({
     borderRadius: 18,
   },
   myBubble: {
-    backgroundColor: '#C49FF0',
+    backgroundColor: '#2a5298',
     borderTopRightRadius: 4,
   },
   theirBubble: {
@@ -259,9 +260,11 @@ const styles = StyleSheet.create({
     maxHeight: 100,
   },
   sendButton: {
-    paddingHorizontal: 20,
-    paddingVertical: 10,
-    borderRadius: 20,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   sendButtonText: {
     color: '#fff',

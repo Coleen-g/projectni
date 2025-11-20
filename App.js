@@ -110,7 +110,7 @@ export default function App() {
           initialRouteName="Welcome"
           screenOptions={{
             headerStyle: {
-              backgroundColor: '#FFB6E1',
+              backgroundColor: '#2a5298',
             },
             headerTintColor: '#fff',
             headerTitleStyle: {

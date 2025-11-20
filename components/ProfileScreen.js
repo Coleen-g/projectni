@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as ImagePicker from 'expo-image-picker';
+import { MaterialIcons } from '@expo/vector-icons';
 import { useSQLiteContext } from 'expo-sqlite';
 
 export default function ProfileScreen({ route, navigation }) {
@@ -103,7 +104,7 @@ export default function ProfileScreen({ route, navigation }) {
 
   return (
     <LinearGradient
-      colors={['#E0C3FC', '#FFB6E1', '#FEC4D9']}
+      colors={['#1e3c72', '#2a5298']}
       style={styles.container}
     >
       <ScrollView contentContainerStyle={styles.scrollContent}>
@@ -119,32 +120,37 @@ export default function ProfileScreen({ route, navigation }) {
               </View>
             )}
             <View style={styles.cameraIconContainer}>
-              <Text style={styles.cameraIcon}>📷</Text>
+              <MaterialIcons name="photo-camera" size={20} color="#4facfe" />
             </View>
           </TouchableOpacity>
 
           {tempImage && (
             <TouchableOpacity onPress={updateProfilePicture} style={styles.updateButtonContainer}>
               <LinearGradient
-                colors={['#FFB6E1', '#C49FF0']}
+                colors={['#4facfe', '#00f2fe']}
                 style={styles.updateButton}
               >
-                <Text style={styles.updateButtonText}>✓ Update Picture</Text>
+                <MaterialIcons name="check" size={18} color="#fff" style={{ marginRight: 8 }} />
+                <Text style={styles.updateButtonText}>Update Picture</Text>
               </LinearGradient>
             </TouchableOpacity>
           )}
 
           <Text style={styles.userName}>{user.firstName} {user.lastName}</Text>
           <Text style={styles.userEmail}>{user.email}</Text>
-          <Text style={styles.userBirthday}>🎂 {user.birthday}</Text>
+          <View style={styles.birthdayRow}>
+            <MaterialIcons name="cake" size={16} color="#4facfe" />
+            <Text style={styles.userBirthday}>{user.birthday}</Text>
+          </View>
         </View>
 
         <View style={styles.buttonContainer}>
           <TouchableOpacity onPress={handleLogout}>
             <LinearGradient
-              colors={['#FFB6E1', '#C49FF0']}
+              colors={['#4facfe', '#00f2fe']}
               style={styles.logoutButton}
             >
+              <MaterialIcons name="exit-to-app" size={18} color="#fff" style={{ marginRight: 8 }} />
               <Text style={styles.logoutButtonText}>Logout</Text>
             </LinearGradient>
           </TouchableOpacity>
@@ -176,17 +182,17 @@ const styles = StyleSheet.create({
     height: 120,
     borderRadius: 60,
     borderWidth: 3,
-    borderColor: '#C49FF0',
+    borderColor: '#4facfe',
   },
   profileImagePlaceholder: {
     width: 120,
     height: 120,
     borderRadius: 60,
-    backgroundColor: '#C49FF0',
+    backgroundColor: '#4facfe',
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 3,
-    borderColor: '#FFB6E1',
+    borderColor: '#2a5298',
   },
   profileImageText: {
     fontSize: 40,
@@ -201,7 +207,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     padding: 8,
     borderWidth: 2,
-    borderColor: '#C49FF0',
+    borderColor: '#4facfe',
   },
   cameraIcon: {
     fontSize: 20,
@@ -214,6 +220,8 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 30,
     borderRadius: 25,
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   updateButtonText: {
     color: '#fff',
@@ -240,13 +248,22 @@ const styles = StyleSheet.create({
     marginTop: 20,
   },
   logoutButton: {
-    paddingVertical: 15,
+    paddingVertical: 12,
+    paddingHorizontal: 20,
     borderRadius: 25,
     alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'center',
   },
   logoutButtonText: {
     color: '#fff',
     fontWeight: 'bold',
     fontSize: 16,
+  },
+  birthdayRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 6,
+    gap: 8,
   },
 });

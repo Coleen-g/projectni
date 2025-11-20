@@ -12,6 +12,7 @@ import {
   Platform,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { MaterialIcons } from '@expo/vector-icons';
 import { useSQLiteContext } from 'expo-sqlite';
 
 export default function LoginScreen({ navigation }) {
@@ -34,7 +35,6 @@ export default function LoginScreen({ navigation }) {
       if (users.length === 0) {
         Alert.alert('Login Failed', 'Invalid email or password. Please try again.');
       } else {
-        // Navigate to Home with user data
         navigation.replace('Home', { 
           userId: users[0].id,
           userEmail: users[0].email,
@@ -54,35 +54,30 @@ export default function LoginScreen({ navigation }) {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <LinearGradient
-        colors={['#E0C3FC', '#FFB6E1', '#FEC4D9']}
+        colors={['#1e3c72', '#2a5298']}
         style={styles.gradient}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
       >
         <ScrollView contentContainerStyle={styles.container}>
-          {/* Back Button */}
-          <TouchableOpacity 
-            style={styles.backButton}
-            onPress={() => navigation.goBack()}
-          >
-            <Text style={styles.backButtonText}>← Back</Text>
-          </TouchableOpacity>
+          
+          {/* Icon on top */}
+          <View style={styles.iconContainer}>
+            <MaterialIcons name="message" size={100} color="#fff" />
+          </View>
 
-          {/* Login Card */}
+          {/* White Login Card */}
           <View style={styles.card}>
             <Text style={styles.title}>Welcome Back</Text>
-            <Text style={styles.subtitle}>Ready to continue your learning journey?</Text>
-            <Text style={styles.subtitle}>Your path is right here.</Text>
+            <Text style={styles.subtitle}>Sign in to continue your journey</Text>
 
             {/* Email Input */}
             <TextInput
-              placeholder="Enter email"
+              placeholder="Email"
               value={email}
               onChangeText={setEmail}
               keyboardType="email-address"
               autoCapitalize="none"
               style={styles.input}
-              placeholderTextColor="#999"
+              placeholderTextColor="#555"
             />
 
             {/* Password Input */}
@@ -93,13 +88,17 @@ export default function LoginScreen({ navigation }) {
                 onChangeText={setPassword}
                 secureTextEntry={!showPassword}
                 style={styles.passwordInput}
-                placeholderTextColor="#999"
+                placeholderTextColor="#555"
               />
               <TouchableOpacity
                 onPress={() => setShowPassword(!showPassword)}
                 style={styles.eyeButton}
               >
-                <Text style={styles.eyeText}>{showPassword ? '👁️' : '👁️‍🗨️'}</Text>
+                <MaterialIcons
+                  name={showPassword ? "visibility" : "visibility-off"}
+                  size={24}
+                  color="#333"
+                />
               </TouchableOpacity>
             </View>
 
@@ -113,7 +112,7 @@ export default function LoginScreen({ navigation }) {
             {/* Login Button */}
             <TouchableOpacity onPress={handleLogin}>
               <LinearGradient
-                colors={['#FFB6E1', '#C49FF0']}
+                colors={['#4facfe', '#00f2fe']}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 0 }}
                 style={styles.loginButton}
@@ -142,105 +141,75 @@ const styles = StyleSheet.create({
   },
   container: {
     flexGrow: 1,
-    padding: 20,
+    padding: 25,
     justifyContent: 'center',
+    alignItems: 'center',
   },
-  backButton: {
-    position: 'absolute',
-    top: 50,
-    left: 20,
-    zIndex: 10,
-  },
-  backButtonText: {
-    fontSize: 16,
-    color: '#000',
-    fontWeight: '600',
+  iconContainer: {
+    marginBottom: 30,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   card: {
-    backgroundColor: '#fff',
-    borderRadius: 30,
-    padding: 30,
-    marginTop: 80,
+    width: '100%',
+    borderRadius: 25,
+    padding: 25,
+    backgroundColor: 'rgba(255,255,255,0.9)', // soft white
+    borderWidth: 1,
+    borderColor: 'rgba(0,0,0,0.1)',
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
+    shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.1,
-    shadowRadius: 10,
-    elevation: 5,
+    shadowRadius: 12,
+    elevation: 8,
   },
   title: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: '#000',
-    marginBottom: 10,
+    color: '#333',
     textAlign: 'center',
+    marginBottom: 8,
   },
   subtitle: {
-    fontSize: 14,
-    color: '#666',
+    fontSize: 16,
+    color: '#555',
     textAlign: 'center',
-    marginBottom: 5,
+    marginBottom: 20,
   },
   input: {
     width: '100%',
     height: 55,
-    borderWidth: 1,
-    borderColor: '#E0E0E0',
     borderRadius: 15,
     paddingHorizontal: 20,
-    marginTop: 25,
-    backgroundColor: '#F8F8F8',
-    fontSize: 15,
+    marginBottom: 15,
+    backgroundColor: 'rgba(0,0,0,0.05)', // slightly dark so text is visible
+    fontSize: 16,
+    color: '#333',
   },
   passwordContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    width: '100%',
     height: 55,
-    borderWidth: 1,
-    borderColor: '#E0E0E0',
     borderRadius: 15,
-    marginTop: 15,
-    backgroundColor: '#F8F8F8',
+    backgroundColor: 'rgba(0,0,0,0.05)',
+    paddingHorizontal: 15,
+    marginBottom: 15,
   },
   passwordInput: {
     flex: 1,
-    height: '100%',
-    paddingHorizontal: 20,
-    fontSize: 15,
+    fontSize: 16,
+    color: '#333',
   },
   eyeButton: {
-    padding: 10,
-    paddingRight: 15,
+    paddingLeft: 10,
   },
-  eyeText: {
-    fontSize: 20,
-  },
-  optionsRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginTop: 15,
-    marginBottom: 25,
-  },
-  rememberMe: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  checkbox: {
-    width: 18,
-    height: 18,
-    borderWidth: 2,
-    borderColor: '#C49FF0',
-    borderRadius: 4,
-    marginRight: 8,
-  },
-  rememberText: {
-    fontSize: 13,
-    color: '#666',
+  forgotContainer: {
+    alignItems: 'flex-end',
+    marginBottom: 20,
   },
   forgotText: {
-    fontSize: 13,
-    color: '#C49FF0',
+    fontSize: 14,
+    color: '#4facfe',
     fontWeight: '600',
   },
   loginButton: {
@@ -248,7 +217,7 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     borderRadius: 25,
     alignItems: 'center',
-    marginTop: 10,
+    marginBottom: 15,
   },
   loginButtonText: {
     fontSize: 18,
@@ -258,15 +227,14 @@ const styles = StyleSheet.create({
   signupContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
-    marginTop: 20,
   },
   signupText: {
     fontSize: 14,
-    color: '#666',
+    color: '#555',
   },
   signupLink: {
     fontSize: 14,
-    color: '#C49FF0',
+    color: '#4facfe',
     fontWeight: 'bold',
   },
 });

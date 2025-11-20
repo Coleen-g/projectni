@@ -1,78 +1,72 @@
 // components/AboutScreen.js
 import React from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  StyleSheet,
-  Image,
-} from 'react-native';
+import { View, Text, ScrollView, StyleSheet, Image } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { MaterialIcons, Entypo } from '@expo/vector-icons';
 
-const PROFILE_PIC = require('../assets/naomiformalpic.jpg');
+const PROFILE_PIC = require('../assets/profile_converted.png');
 
 export default function AboutScreen() {
   return (
     <LinearGradient
-      colors={['#E0C3FC', '#FFB6E1', '#FEC4D9']}
+      colors={['#1e3c72', '#2a5298']} // Darker blue gradient
       style={styles.container}
     >
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        <View style={styles.card}>
+        {/* Profile Section */}
+        <View style={styles.profileCard}>
           <Image source={PROFILE_PIC} style={styles.profileImage} />
+          <Text style={styles.name}>Coleen Kieth Gonzales</Text>
+          <Text style={styles.bio}>
+            A motivated and hardworking student with a strong commitment to academic excellence and personal development. Known for being disciplined, responsible, and passionate about learning.{'\n\n'}
+            Continuously pushes beyond comfort zones, balancing studies, projects, and extracurricular activities with determination and a positive attitude.
           
-          <Text style={styles.name}>Naomi C. Caño 🌸</Text>
-          
+          </Text>
+        </View>
+
+        {/* Info Sections */}
+        <View style={styles.infoContainer}>
           <View style={styles.infoSection}>
-            <Text style={styles.label}>Submitted by:</Text>
-            <Text style={styles.value}>Naomi C. Caño</Text>
+            <MaterialIcons name="person-outline" size={26} color="#fff" style={styles.icon} />
+            <Text style={styles.infoText}>Submitted by: Coleen Kieth Gonzales</Text>
           </View>
 
           <View style={styles.infoSection}>
-            <Text style={styles.label}>Submitted To:</Text>
-            <Text style={styles.value}>Jay Ian Camelotes</Text>
+            <MaterialIcons name="person" size={26} color="#fff" style={styles.icon} />
+            <Text style={styles.infoText}>Submitted To: Jay Ian F. Camelotes</Text>
           </View>
 
           <View style={styles.infoSection}>
-            <Text style={styles.label}>Bio:</Text>
-            <Text style={styles.value}>
-              Coffee-powered student trying to survive college ☕🌸💻{'\n\n'}
-              Always doing my best and trusting God's plans in every step.{'\n\n'}
-              Do not be afraid or discouraged, for the Lord your God is with you wherever you go. — Joshua 1:9
-            </Text>
+            <Entypo name="location-pin" size={26} color="#fff" style={styles.icon} />
+            <Text style={styles.infoText}>Address: San Jose, Talibon, Bohol</Text>
           </View>
 
           <View style={styles.infoSection}>
-            <Text style={styles.label}>Address:</Text>
-            <Text style={styles.value}>Tapon, Ubay, Bohol</Text>
+            <MaterialIcons name="school" size={26} color="#fff" style={styles.icon} />
+            <Text style={styles.infoText}>Course: BSIT-3</Text>
           </View>
 
           <View style={styles.infoSection}>
-            <Text style={styles.label}>Course:</Text>
-            <Text style={styles.value}>BSIT-3</Text>
+            <MaterialIcons name="book" size={26} color="#fff" style={styles.icon} />
+            <Text style={styles.infoText}>Subject: IT ELECT1</Text>
           </View>
 
           <View style={styles.infoSection}>
-            <Text style={styles.label}>Subject:</Text>
-            <Text style={styles.value}>IT ELECT1</Text>
-          </View>
-
-          <View style={styles.infoSection}>
-            <Text style={styles.label}>Features:</Text>
-            <Text style={styles.value}>
-              • Beautiful gradient UI design with pink-purple theme{'\n'}
-              • User authentication (Signup/Login){'\n'}
-              • Password reset functionality{'\n'}
-              • Social media news feed{'\n'}
-              • Create posts with photos and captions{'\n'}
-              • Like posts system{'\n'}
-              • Comment on posts with profile pictures{'\n'}
-              • Real-time private messaging between users{'\n'}
-              • Profile customization with photo upload{'\n'}
-              • SQLite database for data persistence{'\n'}
-              • Image picker for profile pictures and posts{'\n'}
-              • Bottom navigation with aesthetic icons{'\n'}
-              • Persistent data storage (comments, messages, posts)
+            <MaterialIcons name="star-outline" size={26} color="#fff" style={styles.icon} />
+            <Text style={styles.infoText}>
+              Features:{'\n'}
+              • Gradient UI design{'\n'}
+              • User authentication{'\n'}
+              • Password reset{'\n'}
+              • Social media feed{'\n'}
+              • Create posts with photos{'\n'}
+              • Likes & comments{'\n'}
+              • Private messaging{'\n'}
+              • Profile customization{'\n'}
+              • SQLite database{'\n'}
+              • Image picker{'\n'}
+              • Bottom navigation{'\n'}
+              • Persistent data storage
             </Text>
           </View>
         </View>
@@ -86,44 +80,56 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollContent: {
-    padding: 20,
-  },
-  card: {
-    backgroundColor: '#fff',
-    borderRadius: 20,
     padding: 25,
+  },
+  profileCard: {
     alignItems: 'center',
+    marginBottom: 30,
   },
   profileImage: {
     width: 150,
     height: 150,
     borderRadius: 75,
     borderWidth: 3,
-    borderColor: '#C49FF0',
+    borderColor: '#fff',
     marginBottom: 20,
   },
   name: {
-    fontSize: 26,
+    fontSize: 28,
     fontWeight: 'bold',
-    color: '#000',
-    marginBottom: 20,
+    color: '#fff',
+    marginBottom: 12,
+    textAlign: 'center',
+  },
+  bio: {
+    fontSize: 16,
+    color: '#d0e7ff',
+    lineHeight: 24,
+    textAlign: 'center',
+  },
+  infoContainer: {
+    gap: 18,
   },
   infoSection: {
-    width: '100%',
-    backgroundColor: '#F8F8F8',
-    padding: 15,
-    borderRadius: 12,
-    marginBottom: 12,
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    backgroundColor: 'rgba(0,0,0,0.3)', // Darker semi-transparent cards
+    padding: 18,
+    borderRadius: 18,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.15,
+    shadowRadius: 8,
+    elevation: 4,
   },
-  label: {
-    fontSize: 14,
-    fontWeight: 'bold',
-    color: '#C49FF0',
-    marginBottom: 5,
+  icon: {
+    marginRight: 14,
+    marginTop: 2,
   },
-  value: {
-    fontSize: 15,
-    color: '#333',
-    lineHeight: 22,
+  infoText: {
+    fontSize: 16,
+    color: '#fff',
+    lineHeight: 24,
+    flexShrink: 1,
   },
 });

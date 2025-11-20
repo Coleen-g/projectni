@@ -12,6 +12,7 @@ import {
   Platform,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { MaterialIcons } from '@expo/vector-icons';
 import { useSQLiteContext } from 'expo-sqlite';
 import DateTimePicker from '@react-native-community/datetimepicker';
 
@@ -22,15 +23,12 @@ export default function SignupScreen({ navigation }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [birthday, setBirthday] = useState(new Date());
+  const [birthday, setBirthday] = useState(null); // Initially null for placeholder
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  const validateEmail = (email) => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-  };
+  const validateEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
   const validatePassword = (password) => {
     const hasNumber = /\d/.test(password);
@@ -47,13 +45,11 @@ export default function SignupScreen({ navigation }) {
 
   const handleDateChange = (event, selectedDate) => {
     setShowDatePicker(false);
-    if (selectedDate) {
-      setBirthday(selectedDate);
-    }
+    if (selectedDate) setBirthday(selectedDate);
   };
 
   const handleSignup = async () => {
-    if (!fullName || !email || !password || !confirmPassword) {
+    if (!fullName || !email || !password || !confirmPassword || !birthday) {
       return Alert.alert('Error', 'Please fill in all fields');
     }
 
@@ -83,7 +79,6 @@ export default function SignupScreen({ navigation }) {
         'SELECT * FROM users WHERE email = ?',
         [email.toLowerCase()]
       );
-
       if (existingUser.length > 0) {
         return Alert.alert('Error', 'This email is already registered!');
       }
@@ -112,45 +107,43 @@ export default function SignupScreen({ navigation }) {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <LinearGradient
-        colors={['#E0C3FC', '#FFB6E1', '#FEC4D9']}
+        colors={['#1e3c72', '#2a5298']}
         style={styles.gradient}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
       >
         <ScrollView contentContainerStyle={styles.container}>
-          <TouchableOpacity 
-            style={styles.backButton}
-            onPress={() => navigation.goBack()}
-          >
-            <Text style={styles.backButtonText}>← Back</Text>
-          </TouchableOpacity>
+
+          {/* Icon on top */}
+          <View style={styles.iconContainer}>
+            <MaterialIcons name="person-add" size={100} color="#fff" />
+          </View>
 
           <View style={styles.card}>
             <Text style={styles.title}>Create Your Account</Text>
-            <Text style={styles.subtitle}>We're here to help you reach the peaks</Text>
-            <Text style={styles.subtitle}>of learning. Are you ready?</Text>
+            <Text style={styles.subtitle}>Sign up to start your journey</Text>
 
+            {/* Full Name */}
             <TextInput
-              placeholder="Enter full name"
+              placeholder="Full Name"
               value={fullName}
               onChangeText={setFullName}
               style={styles.input}
-              placeholderTextColor="#999"
+              placeholderTextColor="#555"
             />
 
+            {/* Birthday */}
             <TouchableOpacity
               style={styles.dateButton}
               onPress={() => setShowDatePicker(true)}
             >
-              <Text style={styles.dateText}>
-                {birthday ? formatDate(birthday) : 'Select Birthday'}
+              <Text style={[styles.dateText, !birthday && { color: '#999' }]}>
+                {birthday ? formatDate(birthday) : 'Birth Date'}
               </Text>
-              <Text style={styles.calendarIcon}>📅</Text>
+              <MaterialIcons name="calendar-today" size={24} color="#333" />
             </TouchableOpacity>
 
             {showDatePicker && (
               <DateTimePicker
-                value={birthday}
+                value={birthday || new Date()}
                 mode="date"
                 display={Platform.OS === 'ios' ? 'spinner' : 'default'}
                 onChange={handleDateChange}
@@ -158,63 +151,69 @@ export default function SignupScreen({ navigation }) {
               />
             )}
 
+            {/* Email */}
             <TextInput
-              placeholder="Enter email"
+              placeholder="Email"
               value={email}
               onChangeText={setEmail}
               keyboardType="email-address"
               autoCapitalize="none"
               style={styles.input}
-              placeholderTextColor="#999"
+              placeholderTextColor="#555"
             />
 
+            {/* Password */}
             <View style={styles.passwordContainer}>
               <TextInput
-                placeholder="Enter password"
+                placeholder="Password"
                 value={password}
                 onChangeText={setPassword}
                 secureTextEntry={!showPassword}
                 style={styles.passwordInput}
-                placeholderTextColor="#999"
+                placeholderTextColor="#555"
               />
               <TouchableOpacity
                 onPress={() => setShowPassword(!showPassword)}
                 style={styles.eyeButton}
               >
-                <Text style={styles.eyeText}>{showPassword ? '👁️' : '👁️‍🗨️'}</Text>
+                <MaterialIcons
+                  name={showPassword ? "visibility" : "visibility-off"}
+                  size={24}
+                  color="#333"
+                />
               </TouchableOpacity>
             </View>
 
+            {/* Confirm Password */}
             <View style={styles.passwordContainer}>
               <TextInput
-                placeholder="Confirm password"
+                placeholder="Confirm Password"
                 value={confirmPassword}
                 onChangeText={setConfirmPassword}
                 secureTextEntry={!showConfirmPassword}
                 style={styles.passwordInput}
-                placeholderTextColor="#999"
+                placeholderTextColor="#555"
               />
               <TouchableOpacity
                 onPress={() => setShowConfirmPassword(!showConfirmPassword)}
                 style={styles.eyeButton}
               >
-                <Text style={styles.eyeText}>{showConfirmPassword ? '👁️' : '👁️‍🗨️'}</Text>
+                <MaterialIcons
+                  name={showConfirmPassword ? "visibility" : "visibility-off"}
+                  size={24}
+                  color="#333"
+                />
               </TouchableOpacity>
-            </View>
-
-            <View style={styles.requirementsBox}>
-              <Text style={styles.requirementsText}>• 6-20 characters long</Text>
-              <Text style={styles.requirementsText}>• Must contain at least one number</Text>
             </View>
 
             <TouchableOpacity onPress={handleSignup}>
               <LinearGradient
-                colors={['#FFB6E1', '#C49FF0']}
+                colors={['#4facfe', '#00f2fe']}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 0 }}
                 style={styles.signupButton}
               >
-                <Text style={styles.signupButtonText}>Get Started</Text>
+                <Text style={styles.signupButtonText}>Sign Up</Text>
               </LinearGradient>
             </TouchableOpacity>
 
@@ -232,139 +231,90 @@ export default function SignupScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  gradient: {
-    flex: 1,
-  },
+  gradient: { flex: 1 },
   container: {
     flexGrow: 1,
-    padding: 20,
-    paddingTop: 60,
+    padding: 25,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
-  backButton: {
-    position: 'absolute',
-    top: 50,
-    left: 20,
-    zIndex: 10,
-  },
-  backButtonText: {
-    fontSize: 16,
-    color: '#000',
-    fontWeight: '600',
+  iconContainer: {
+    marginBottom: 30,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   card: {
-    backgroundColor: '#fff',
-    borderRadius: 30,
-    padding: 30,
-    marginTop: 40,
+    width: '100%',
+    borderRadius: 25,
+    padding: 25,
+    backgroundColor: 'rgba(255,255,255,0.9)',
+    borderWidth: 1,
+    borderColor: 'rgba(0,0,0,0.1)',
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
+    shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.1,
-    shadowRadius: 10,
-    elevation: 5,
+    shadowRadius: 12,
+    elevation: 8,
   },
   title: {
     fontSize: 26,
     fontWeight: 'bold',
-    color: '#000',
-    marginBottom: 10,
+    color: '#333',
     textAlign: 'center',
+    marginBottom: 8,
   },
   subtitle: {
-    fontSize: 13,
-    color: '#666',
+    fontSize: 14,
+    color: '#555',
     textAlign: 'center',
-    marginBottom: 3,
+    marginBottom: 15,
   },
   input: {
     width: '100%',
     height: 55,
-    borderWidth: 1,
-    borderColor: '#E0E0E0',
     borderRadius: 15,
     paddingHorizontal: 20,
-    marginTop: 15,
-    backgroundColor: '#F8F8F8',
-    fontSize: 15,
+    marginBottom: 15,
+    backgroundColor: 'rgba(0,0,0,0.05)',
+    fontSize: 16,
+    color: '#333',
   },
   dateButton: {
     width: '100%',
     height: 55,
-    borderWidth: 1,
-    borderColor: '#E0E0E0',
     borderRadius: 15,
-    paddingHorizontal: 20,
-    marginTop: 15,
-    backgroundColor: '#F8F8F8',
+    backgroundColor: 'rgba(0,0,0,0.05)',
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    paddingHorizontal: 20,
+    marginBottom: 15,
   },
-  dateText: {
-    fontSize: 15,
-    color: '#333',
-  },
-  calendarIcon: {
-    fontSize: 20,
-  },
+  dateText: { fontSize: 16, color: '#333' },
   passwordContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    width: '100%',
     height: 55,
-    borderWidth: 1,
-    borderColor: '#E0E0E0',
     borderRadius: 15,
-    marginTop: 15,
-    backgroundColor: '#F8F8F8',
+    backgroundColor: 'rgba(0,0,0,0.05)',
+    paddingHorizontal: 10,
+    marginBottom: 15,
   },
-  passwordInput: {
-    flex: 1,
-    height: '100%',
-    paddingHorizontal: 20,
-    fontSize: 15,
-  },
-  eyeButton: {
-    padding: 10,
-    paddingRight: 15,
-  },
-  eyeText: {
-    fontSize: 20,
-  },
-  requirementsBox: {
-    backgroundColor: '#F0E6FF',
-    padding: 12,
-    borderRadius: 10,
-    marginTop: 15,
-  },
-  requirementsText: {
-    fontSize: 12,
-    color: '#666',
-    marginBottom: 3,
-  },
+  passwordInput: { flex: 1, fontSize: 16, color: '#333' },
+  eyeButton: { paddingLeft: 10 },
   signupButton: {
     width: '100%',
     paddingVertical: 16,
     borderRadius: 25,
     alignItems: 'center',
-    marginTop: 20,
+    marginBottom: 15,
   },
   signupButtonText: {
     fontSize: 18,
     fontWeight: 'bold',
     color: '#fff',
   },
-  loginContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    marginTop: 15,
-  },
-  loginText: {
-    fontSize: 14,
-    color: '#666',
-  },
-  loginLink: {
-    fontSize: 14,
-    color: '#C49FF0',
-    fontWeight: 'bold',
-  },
+  loginContainer: { flexDirection: 'row', justifyContent: 'center', marginTop: 10 },
+  loginText: { fontSize: 14, color: '#555' },
+  loginLink: { fontSize: 14, color: '#4facfe', fontWeight: 'bold' },
 });

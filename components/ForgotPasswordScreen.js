@@ -12,6 +12,7 @@ import {
   Platform,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { MaterialIcons } from '@expo/vector-icons';
 import { useSQLiteContext } from 'expo-sqlite';
 
 export default function ForgotPasswordScreen({ navigation }) {
@@ -89,17 +90,15 @@ export default function ForgotPasswordScreen({ navigation }) {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <LinearGradient
-        colors={['#E0C3FC', '#FFB6E1', '#FEC4D9']}
+        colors={['#1e3c72', '#2a5298']}
         style={styles.gradient}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
       >
         <ScrollView contentContainerStyle={styles.container}>
           <TouchableOpacity 
             style={styles.backButton}
             onPress={() => navigation.goBack()}
           >
-            <Text style={styles.backButtonText}>← Back</Text>
+            <MaterialIcons name="arrow-back" size={22} color="#fff" />
           </TouchableOpacity>
 
           <View style={styles.card}>
@@ -121,7 +120,7 @@ export default function ForgotPasswordScreen({ navigation }) {
 
                 <TouchableOpacity onPress={handleEmailSubmit}>
                   <LinearGradient
-                    colors={['#FFB6E1', '#C49FF0']}
+                    colors={['#4facfe', '#00f2fe']}
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 0 }}
                     style={styles.button}
@@ -148,7 +147,7 @@ export default function ForgotPasswordScreen({ navigation }) {
                     onPress={() => setShowNewPassword(!showNewPassword)}
                     style={styles.eyeButton}
                   >
-                    <Text style={styles.eyeText}>{showNewPassword ? '👁️' : '👁️‍🗨️'}</Text>
+                    <MaterialIcons name={showNewPassword ? 'visibility' : 'visibility-off'} size={20} color="#666" />
                   </TouchableOpacity>
                 </View>
 
@@ -165,7 +164,7 @@ export default function ForgotPasswordScreen({ navigation }) {
                     onPress={() => setShowConfirmPassword(!showConfirmPassword)}
                     style={styles.eyeButton}
                   >
-                    <Text style={styles.eyeText}>{showConfirmPassword ? '👁️' : '👁️‍🗨️'}</Text>
+                    <MaterialIcons name={showConfirmPassword ? 'visibility' : 'visibility-off'} size={20} color="#666" />
                   </TouchableOpacity>
                 </View>
 
@@ -176,7 +175,7 @@ export default function ForgotPasswordScreen({ navigation }) {
 
                 <TouchableOpacity onPress={handlePasswordReset}>
                   <LinearGradient
-                    colors={['#FFB6E1', '#C49FF0']}
+                    colors={['#4facfe', '#00f2fe']}
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 0 }}
                     style={styles.button}
@@ -307,7 +306,7 @@ const styles = StyleSheet.create({
   },
   loginLinkText: {
     fontSize: 14,
-    color: '#C49FF0',
+    color: '#4facfe',
     fontWeight: 'bold',
   },
 });
